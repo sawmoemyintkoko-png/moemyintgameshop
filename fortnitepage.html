@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: black;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            width: 100%;
+            margin: auto;
+            height: 50px;
+            padding: 1px 2px 27px 1px;
+            text-align: justify;
+            background-color: rgb(19, 36, 123);
+            border: 1px solid rgb(19, 36, 123);
+            border-radius: 50px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        .lifrist {
+            float: left;
+        }
+
+        .liother {
+            float: right;
+        }
+
+        .aboutbtn {
+            padding: 8px 10px;
+            border-radius: 16px;
+        }
+
+        li a,
+        .dropbtn {
+            display: inline-block;
+            color: white;
+            text-align: center;
+            padding: 13px 40px;
+            text-decoration: none;
+        }
+
+        li a:hover,
+        .dropdown:hover .dropbtn {
+            background-color: rgb(176, 176, 176);
+        }
+
+        li.dropdown {
+            display: inline-block;
+        }
+
+        .dropdown-list {
+            display: none;
+            position: absolute;
+            background-color: rgb(35, 35, 34);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .dropdown-list a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-list a:hover {
+            background-color: rgb(164, 162, 162);
+        }
+
+        .dropdown:hover .dropdown-list {
+            display: block;
+        }
+
+        .divbox {
+            width: 45%;
+            margin-left: 200px;
+            border: 1px solid black;
+            color: white;
+        }
+
+        img {
+            width: 500px;
+            height: 300px;
+        }
+
+        .game-count {
+            position: absolute;
+            left: 50%;
+            top: 15px;
+            margin-left: -140px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            text-align: center;
+            width: 280px;
+        }
+
+        /* simple two-column layout */
+        .movebeside {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        /* Simple shop-style Get button */
+        .get-btn {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            padding: 10px 12px;
+            margin: 6px 0 10px 0;
+            background-color: #3fb950;
+            color: #0b1318;
+            font-weight: 700;
+            text-decoration: none;
+            border: 1px solid #2a7a36;
+            cursor: pointer;
+        }
+
+        .get-btn:hover {
+            background-color: #36a247;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .tag-list h5 {
+            flex-basis: 100%;
+            margin: 6px 0 2px 0;
+            color: white;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            font-size: 14px;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <ul>
+            <li class="lifrist"><a href="gameshop.html">Store</a></li>
+            <li class="liother"><a href="#" download="touse.pdf">Download</a></li>
+            <li class="liother dropdown">
+                <a href="#">Account</a>
+                <div class="dropdown-list">
+                    <a href="signup1.html">Sign in</a>
+                    <a href="login1.html">Login</a>
+                </div>
+            </li>
+        </ul>
+        <div class="game-count">Only 18 Games are available!</div>
+    </main>
+    <div class="movebeside">
+        <div class="divbox">
+            <h2>Fortnite</h2>
+            <img src="bgimageproj/fortnitebg1_img.jpg">
+            <p>Create, play, and battle with friends for free in Fortnite. Be the last player standing in Battle Royale and Zero Build, experience a concert or live event, or discover over a million creator made games, including racing, parkour, zombie survival, and more. Each Fortnite island has an individual age rating so you can find the one that's right for you and your friends. Find it all in Fortnite ... Drop In.</p>
+            <div class="tag-list">
+                <h5>Genres</h5>
+                <p class="tag">Shooter</p>
+                <p class="tag">Action</p>
+            </div>
+            <div class="tag-list">
+                <h5>Features</h5>
+                <p class="tag">Single Player</p>
+                <p class="tag">Multiplayer</p>
+                <p class="tag">Controller Support</p>
+                <p class="tag">Co-op</p>
+                <p class="tag">Competitive</p>
+            </div>
+            <div>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/gabkkP5kaQs?si=fegYKsmiXHZo5iNJ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+        </div>
+        <div class="divbox" style="width:300px;padding:14px;">
+            <p><b>Free</b></p>
+            <a class="get-btn" href="#" download="touse.pdf">Get</a>
+            <hr>
+            <p><b>Developer:</b>Epic Games</p>
+            <p><b>Publisher:</b>Epic Games</p>
+            <p><b>Release date:</b>07/21/17</p>
+            <p><b>Platform:</b>Window</p>
+        </div>
+    </div>
+</body>
+
+</html>

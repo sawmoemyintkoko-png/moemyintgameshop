@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        .middle {
+            width: 500px;
+            margin: auto;
+        }
+
+        .formbox {
+            background-color: #f1f1f1;
+            padding: 20px;
+            background-color: rgb(51, 43, 43);
+            color: white;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            /* centers the button */
+            width: 120px;
+            height: 35px;
+            background: #4493d4;
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+        }
+
+        .a1 {
+            float: left;
+            text-decoration: none;
+            margin-top: 20px;
+            color: white;
+        }
+
+        .a2 {
+            float: right;
+            text-decoration: none;
+            margin: 20px;
+            color: white;
+        }
+
+        .colbackuph {
+            height: 50px;
+        }
+
+        /* Password validation styles (JS --- Use Ai) */
+        .valid {
+            color: green;
+        }
+
+        .invalid {
+            color: red;
+        }
+
+        #message {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            display: none;
+        }
+
+        #message h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        #message p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="middle">
+        <h3>Login Account.</h3>
+        <form class="formbox">
+            <label>User Name</label>
+            <input type="text">
+            <label>Password</label>
+            <input type="password" id="password">
+            <button type="button" onclick="window.location.href='gameshop.html'">Enter</button>
+            <div class="colbackuph">
+                <a class="a1" href="signup1.html">Don't have an account?</a>
+                <a class="a2" href="#.html">Reset Password</a>
+            </div>
+        </form>
+        <div id="message">
+            <h3>Password must contains the following:</h3>
+            <p id="letter">A <b>lowercase</b> letter</p>
+            <p id="capital">A <b>capital(uppercase)</b> letter</p>
+            <p id="number">Must contain a <b>Number</b></p>
+            <p id="length">Minimum <b>9 characters</b></p>
+            <p id="length2">Maximun<b>17 characters</b></p>
+        </div>
+    </div>
+
+    <script>
+        const passwordInput = document.getElementById('password');
+        const letter = document.getElementById('letter');
+        const capital = document.getElementById('capital');
+        const number = document.getElementById('number');
+        const length = document.getElementById('length');
+        const length2 = document.getElementById('length2');
+
+        // When the user clicks on the password field, show the message box
+        passwordInput.onfocus = function() {
+            document.getElementById('message').style.display = 'block';
+        }
+
+        // When the user clicks outside of the password field, hide the message box
+        passwordInput.onblur = function() {
+            document.getElementById('message').style.display = 'none';
+        }
+
+        // When the user starts to type something inside the password field
+        passwordInput.onkeyup = function() {
+            // Validate lowercase letters
+            const lowerCaseLetters = /[a-z]/g;
+            if(passwordInput.value.match(lowerCaseLetters)) {
+                letter.classList.remove('invalid');
+                letter.classList.add('valid');
+            } else {
+                letter.classList.remove('valid');
+                letter.classList.add('invalid');
+            }
+
+            // Validate capital letters
+            const upperCaseLetters = /[A-Z]/g;
+            if(passwordInput.value.match(upperCaseLetters)) {
+                capital.classList.remove('invalid');
+                capital.classList.add('valid');
+            } else {
+                capital.classList.remove('valid');
+                capital.classList.add('invalid');
+            }
+
+            // Validate numbers
+            const numbers = /[0-9]/g;
+            if(passwordInput.value.match(numbers)) {
+                number.classList.remove('invalid');
+                number.classList.add('valid');
+            } else {
+                number.classList.remove('valid');
+                number.classList.add('invalid');
+            }
+
+            // Validate length (minimum 9 characters)
+            if(passwordInput.value.length >= 9) {
+                length.classList.remove('invalid');
+                length.classList.add('valid');
+            } else {
+                length.classList.remove('valid');
+                length.classList.add('invalid');
+            }
+
+            // Validate length (maximum 17 characters) - red when empty or over limit
+            if(passwordInput.value.length > 0 && passwordInput.value.length <= 17) {
+                length2.classList.remove('invalid');
+                length2.classList.add('valid');
+            } else {
+                length2.classList.remove('valid');
+                length2.classList.add('invalid');
+            }
+        }
+    </script>
+</body>
+
+</html>
